@@ -5,7 +5,7 @@ function Footer() {
   return (
     <footer className="footer">
       <p>Alejandro Pame</p>
-      <p>Identificación: 3223898</p>
+      <p>Ficha: 3223898</p>
       <p>&copy; {year} MercaCauca</p>
     </footer>
   );
