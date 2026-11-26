@@ -1,4 +1,3 @@
-
 import { NavLink, Outlet } from 'react-router-dom';
 
 import banner from '../assets/banner-catalogo.svg';
