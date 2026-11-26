@@ -1,6 +1,5 @@
-// Obtiene productos de FakeStoreAPI usando fetch.
-import { normalizarProducto } from '../utils/producto';
 
+// Consulta la API y normaliza cada producto recibido.
 export async function obtenerProductosFakeStore() {
   const response = await fetch('https://fakestoreapi.com/products');
 
@@ -14,7 +13,12 @@ export async function obtenerProductosFakeStore() {
     throw new Error('La respuesta de FakeStoreAPI no contiene una lista de productos.');
   }
 
-  return productos.map((producto) =>
-    normalizarProducto(producto, 'fakestore')
-  );
+  // Mantener la conversión aquí evita importar el utilitario que no existía.
+  return productos.map((producto) => ({
+    id: `fs-${producto.id}`,
+    titulo: producto.title,
+    precio: producto.price,
+    imagen: producto.image,
+    categoria: producto.category,
+  }));
 }
