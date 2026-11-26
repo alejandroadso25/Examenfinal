@@ -19,7 +19,11 @@ function Navbar() {
         <button
           type="button"
           className={`navbar__boton ${
-            location.pathname === opcion.ruta ? 'navbar__boton--activo' : ''
+            location.pathname === opcion.ruta ||
+            (opcion.ruta !== '/' &&
+              location.pathname.startsWith(`${opcion.ruta}/`))
+              ? 'navbar__boton--activo'
+              : ''
           }`}
           key={opcion.ruta}
           onClick={() => navigate(opcion.ruta)}
