@@ -1,18 +1,19 @@
+// Configura el layout compartido y las rutas de la aplicación.
 import { Navigate, Route, Routes } from 'react-router-dom';
-import Header from './components/Header';
+import Layout from './layouts/Layout';
 import Inicio from './pages/Inicio';
 
 function App() {
   return (
-    <>
-      <Header />
-      <Routes>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/catalogo" element={<Inicio />} />
-        <Route path="/compras" element={<Inicio />} />
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Inicio />} />
+        <Route path="vitrina" element={<Inicio />} />
+        <Route path="canasta" element={<Inicio />} />
+        <Route path="pedido" element={<Inicio />} />
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </>
+      </Route>
+    </Routes>
   );
 }
 
