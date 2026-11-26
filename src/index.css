@@ -1,3 +1,4 @@
+/* Estilos generales de la aplicación. */
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: #0f172a;
@@ -16,11 +17,32 @@ body {
   min-height: 100vh;
 }
 
+/* Mantiene el footer al final de la página. */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Organiza el layout y mantiene el contenido entre el navbar y el footer. */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenido {
+  flex: 1;
+}
+
+/* Estilos del encabezado y la marca. */
 .header {
   width: 100%;
   height: 76px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 0 32px;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
@@ -47,6 +69,34 @@ body {
   letter-spacing: -0.5px;
 }
 
+/* Estilos del navbar y su botón activo. */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__boton {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 12px;
+  color: #475569;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.navbar__boton--activo {
+  color: #0f766e;
+  border-bottom-color: #0f766e;
+}
+
+.navbar__boton:hover {
+  color: #0f766e;
+}
+
+/* Estilos de la página de inicio. */
 .inicio {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
@@ -74,6 +124,7 @@ body {
   text-align: left;
 }
 
+/* Estilos de las tarjetas de inicio. */
 .tarjeta-inicio {
   display: flex;
   flex-direction: column;
@@ -107,6 +158,7 @@ body {
   line-height: 1.5;
 }
 
+/* Estilos básicos de los botones. */
 .btn {
   align-self: flex-start;
   border: 0;
@@ -130,13 +182,43 @@ body {
   filter: brightness(0.94);
 }
 
+/* Estilos del pie de página. */
+.footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: auto;
+  padding: 20px 32px;
+  color: #64748b;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* Ajustes simples para pantallas pequeñas. */
 @media (max-width: 700px) {
   .header {
+    height: auto;
     padding: 0 16px;
   }
 
   .brand__name {
     font-size: 20px;
+  }
+
+  .navbar {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .navbar__boton {
+    flex: 1;
+    white-space: nowrap;
   }
 
   .inicio {
@@ -145,5 +227,10 @@ body {
 
   .inicio__tarjetas {
     grid-template-columns: 1fr;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 6px;
   }
 }
